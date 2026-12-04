@@ -164,6 +164,24 @@ textarea.field{min-height:96px;padding:10px 12px;resize:vertical;line-height:1.4
 .path .st b{display:inline}
 .fb{border-left:3px solid var(--cobalt);background:var(--panel);border-radius:0 12px 12px 0;padding:10px 12px;margin:0 0 10px}
 .fb p{margin:4px 0 0}
+.cfig{position:relative;height:280px;margin-top:6px}
+.cfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cfig text{font:12px Figtree,system-ui,sans-serif;fill:var(--mute)}
+.cfig .bar{fill:var(--cobalt)}
+.cfig .exp{fill:none;stroke:var(--ochre);stroke-width:2.5;stroke-dasharray:5 3}
+.cfig .grid{stroke:var(--line);stroke-width:1}
+.cfig .fut{fill:var(--panel)}
+.cfig .abs{stroke:var(--mute);stroke-width:1.6}
+.cfig .today{stroke:var(--ink);stroke-width:1.5}
+.cfig .band0{fill:color-mix(in srgb,var(--cobalt) 10%,transparent)}
+.cfig .band1{fill:color-mix(in srgb,var(--cobalt) 4%,transparent)}
+.cfig .endm{fill:var(--ink)}
+.cfig .orig{fill:none;stroke:var(--mute);stroke-width:1.5}
+.cfig .lab{fill:var(--ink);font-weight:600}
+.clegend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:4px}
+.clegend i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--cobalt);vertical-align:-1px;margin-right:5px}
+.clegend i.e{height:0;border-top:3px dashed var(--ochre);border-radius:0;vertical-align:3px;background:none}
+.headline{font-size:18px;font-weight:700;line-height:1.3;margin:0 0 4px}
 .dev button{min-height:36px;font-size:13px;margin-top:6px}
 .dev pre{background:var(--panel);padding:10px;border-radius:10px;overflow-x:auto;font-size:12px}
 </style>
@@ -183,17 +201,18 @@ textarea.field{min-height:96px;padding:10px 12px;resize:vertical;line-height:1.4
 {
 const LV=[{k:'C',t:'En inicio'},{k:'B',t:'En proceso'},{k:'A',t:'Logro esperado'},{k:'AD',t:'Logro destacado'}];
 const VARS=[{id:'lista',l:'A · Lista'},{id:'escaner',l:'B · Escáner primero'},{id:'pasos',l:'C · Dos pasos'},{id:'apoderado',l:'D · Apoderado'}];
-const HDATES=['6 oct','13 oct','20 oct','27 oct','3 nov','10 nov','17 nov','24 nov'];
-const KEY='crisart-proto-v4';
+const HDATES=['4 nov','9 nov','11 nov','16 nov','23 nov','25 nov','30 nov','2 dic'];
+const KEY='crisart-proto-v5';
+const PER_SKILL=8;
 const PROGRAMS={Dibujo:['Línea y forma','Proporción','Sombreado','Perspectiva','Figura humana'],Pintura:['Mezcla de color','Pincelada','Composición','Luz en el color','Paisaje']};
 const TODAY='Lun 7 dic',NEXT='Mié 9 dic';
-const mk=(id,name,disc,focus,hist={},completed=[],plan={month:'diciembre',total:8,past:2,attended:2})=>({id,name,disc,focus,hist,completed,plan,comment:'',in:null,out:null,manual:false,grades:{}});
-const S={clock:16*60+10,start:16*60,end:18*60,closed:false,sheet:null,cur:null,tab:'asis',idx:0,log:[],artworks:[{id:'w1',sid:'ana',kind:'manzana',title:'Manzana a lápiz',d:'3 nov',grades:{'Sombreado':'B'}},{id:'w2',sid:'ana',kind:'esfera',title:'Esfera con sombra',d:'17 nov',grades:{'Sombreado':'A'},comment:'Muy buena transición de la luz a la sombra. El siguiente paso es la sombra proyectada.'},{id:'w3',sid:'elena',kind:'florero',title:'Florero',d:'24 nov',grades:{'Línea y forma':'AD'}}],feedback:[{id:'f1',sid:'ana',src:'art',wid:'w2',title:'Esfera con sombra',text:'Muy buena transición de la luz a la sombra. El siguiente paso es la sombra proyectada.',d:'17 nov'},{id:'f2',sid:'elena',src:'lesson',text:'Elena completó Línea y forma con Logro destacado. ¡Felicitaciones! Ahora empieza Perspectiva.',d:'24 nov'},{id:'f3',sid:'ana',src:'lesson',text:'Ana controla mucho mejor la presión del lápiz. Para practicar en casa: dibujar una fruta con una lámpara de lado.',d:'Mié 2 dic'}],draft:null,apo:{name:'Rosa Quispe',kids:['ana','elena'],kid:'ana'},students:[
-  mk('ana','Ana Quispe','Dibujo',['Sombreado'],{'Sombreado':['C','B','B','A','A']},[{sk:'Línea y forma',d:'29 sep'},{sk:'Proporción',d:'27 oct'}]),
+const mk=(id,name,disc,focus,hist={},completed=[],plan={month:'diciembre',total:9,past:1,attended:1},course={start:'2026-09-21',absent:[],seed:5})=>({id,name,disc,focus,hist,completed,plan,course,comment:'',in:null,out:null,manual:false,grades:{}});
+const S={clock:16*60+10,start:16*60,end:18*60,closed:false,sheet:null,cur:null,tab:'asis',idx:0,log:[],artworks:[{id:'w1',sid:'ana',kind:'manzana',title:'Manzana a lápiz',d:'3 nov',grades:{'Sombreado':'B'}},{id:'w2',sid:'ana',kind:'esfera',title:'Esfera con sombra',d:'17 nov',grades:{'Sombreado':'A'},comment:'Muy buena transición de la luz a la sombra. El siguiente paso es la sombra proyectada.'},{id:'w3',sid:'elena',kind:'florero',title:'Florero',d:'25 nov',grades:{'Sombreado':'A'}}],feedback:[{id:'f1',sid:'ana',src:'art',wid:'w2',title:'Esfera con sombra',text:'Muy buena transición de la luz a la sombra. El siguiente paso es la sombra proyectada.',d:'17 nov'},{id:'f2',sid:'elena',src:'lesson',text:'Elena completó Proporción con Logro destacado. ¡Felicitaciones! Ya está trabajando Sombreado.',d:'28 oct'},{id:'f3',sid:'ana',src:'lesson',text:'Ana controla mucho mejor la presión del lápiz. Para practicar en casa: dibujar una fruta con una lámpara de lado.',d:'Mié 2 dic'}],draft:null,apo:{name:'Rosa Quispe',kids:['ana','elena'],kid:'ana'},students:[
+  mk('ana','Ana Quispe','Dibujo',['Sombreado'],{'Sombreado':['C','B','B','A','A']},[{sk:'Línea y forma',d:'14 oct'},{sk:'Proporción',d:'16 nov'}],undefined,{start:'2026-09-21',absent:['2026-10-19','2026-11-18'],seed:3}),
   mk('bruno','Bruno Salas','Pintura',['Mezcla de color','Pincelada']),
   mk('carla','Carla Mendoza','Dibujo',['Proporción']),
   mk('diego','Diego Huamán','Pintura',['Composición']),
-  mk('elena','Elena Quispe','Dibujo',['Sombreado','Perspectiva'],{'Sombreado':['C','C','B','B','B','A'],'Perspectiva':['C','B']},[{sk:'Proporción',d:'20 oct'},{sk:'Línea y forma',d:'24 nov'}],{month:'diciembre',total:8,past:2,attended:1}),
+  mk('elena','Elena Quispe','Dibujo',['Sombreado','Perspectiva'],{'Sombreado':['C','C','B','B','B','A'],'Perspectiva':['C','B']},[{sk:'Línea y forma',d:'30 sep'},{sk:'Proporción',d:'28 oct'}],{month:'diciembre',total:9,past:1,attended:0},{start:'2026-09-07',absent:['2026-11-04','2026-12-02'],seed:7}),
   mk('fabian','Fabián Rojas','Pintura',['Mezcla de color'])]};
 const by=id=>S.students.find(s=>s.id===id);
 by('ana').in=15*60+58;by('ana').grades['Sombreado']='A';
@@ -302,6 +321,64 @@ function notice(e){
   if(e.type==='fb')return `Nuevo comentario del profesor sobre ${first(e.id)}`;
   return `${first(e.id)} recibió ${lvName(e.lv)} en ${e.sk}`;
 }
+const MONS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DOWS=['dom','lun','mar','mié','jue','vie','sáb'];
+const pd=t=>{const [y,m,d]=t.split('-').map(Number);return new Date(y,m-1,d)};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fd=(d,y)=>`${DOWS[d.getDay()][0].toUpperCase()+DOWS[d.getDay()].slice(1)} ${d.getDate()} ${MONS[d.getMonth()]}${y&&d.getFullYear()!==2026?' '+d.getFullYear():''}`;
+const TODAY_D=new Date(2026,11,7);
+function schedule(from,n,after){const out=[],d=new Date(from);if(after)d.setDate(d.getDate()+1);while(out.length<n){if(d.getDay()===1||d.getDay()===3)out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+const expLv=n=>{const p=n%PER_SKILL;return p<2?1:p<4?2:3};
+function course(k){
+  const total=PROGRAMS[k.disc].length*PER_SKILL,cols=[];let seed=k.course.seed,att=0;
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  for(const d of schedule(pd(k.course.start),400)){
+    if(d>TODAY_D)break;
+    const isToday=key(d)===key(TODAY_D);
+    if(k.course.absent.includes(key(d))){cols.push({d,abs:true,e:att?expLv(att-1):1});continue}
+    if(isToday&&!k.in){cols.push({d,pending:true,e:expLv(att)});continue}
+    const e=expLv(att),r=rnd(),g=isToday?k.grades[k.focus[0]]:null;
+    const lv=g?LV.findIndex(l=>l.k===g)+1:isToday?null:Math.max(1,Math.min(4,e+(r<.18?-1:r>.84?1:0)));
+    cols.push({d,e,lv,today:isToday,n:att});att++;
+  }
+  const pendingToday=cols.length&&cols[cols.length-1].pending?1:0;
+  const left=Math.max(0,total-att-pendingToday);
+  const fut=schedule(TODAY_D,left,true).map((d,i)=>({d,e:expLv(att+pendingToday+i),fut:true,n:att+pendingToday+i}));
+  const all=cols.concat(fut),end=all[all.length-1].d,orig=schedule(pd(k.course.start),total)[total-1];
+  const recent=cols.filter(c=>c.lv).slice(-6),diff=recent.reduce((a,c)=>a+c.lv-c.e,0)/(recent.length||1);
+  return {all,end,orig,total,att,absences:cols.filter(c=>c.abs).length,diff};
+}
+let courseRO=null;
+function drawCourse(){
+  const fig=document.querySelector('.cfig');if(!fig)return;
+  const svg=fig.querySelector('svg'),k=by(S.apo.kid),C=course(k),A=C.all,N=A.length;
+  const W=svg.clientWidth,H=svg.clientHeight,L=28,R=10,T=26,B=30,pw=W-L-R,ph=H-T-B,bw=pw/N;
+  const y=lv=>T+ph-lv/4*ph,x=i=>L+i*bw,small=W<520;
+  let o='';
+  const ti=A.findIndex(c=>c.today||c.pending);
+  if(ti>=0)o+=`<rect class="fut" x="${x(ti+1)}" y="${T}" width="${Math.max(0,x(N)-x(ti+1))}" height="${ph}"/>`;
+  PROGRAMS[k.disc].forEach((sk,si)=>{
+    const idx=A.map((c,i)=>c.n!=null&&Math.floor(c.n/PER_SKILL)===si?i:-1).filter(i=>i>=0);if(!idx.length)return;
+    const x0=x(idx[0]),x1=x(idx[idx.length-1]+1),w=x1-x0;
+    o+=`<rect class="band${si%2}" x="${x0}" y="0" width="${w}" height="${T-4}" rx="4"/>`;
+    const lab=w>sk.length*6.4+8?sk:w>34?sk.slice(0,4)+'.':'';
+    if(lab)o+=`<text x="${x0+w/2}" y="${T-10}" text-anchor="middle">${lab}</text>`;
+  });
+  [1,2,3,4].forEach(l=>{o+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(l)}" y2="${y(l)}"/><text x="${L-6}" y="${y(l)+4}" text-anchor="end">${LV[l-1].k}</text>`});
+  const bwid=Math.max(2,bw*.68);
+  A.forEach((c,i)=>{
+    const cx=x(i)+bw/2;
+    if(c.lv)o+=`<rect class="bar" x="${cx-bwid/2}" y="${y(c.lv)}" width="${bwid}" height="${T+ph-y(c.lv)}" rx="1.5"/>`;
+    if(c.abs){const s=Math.min(4,bw*.35);o+=`<path class="abs" d="M${cx-s} ${T+ph-4-2*s}l${2*s} ${2*s}M${cx+s} ${T+ph-4-2*s}l${-2*s} ${2*s}"/>`}
+  });
+  let d=`M${x(0)} ${y(A[0].e)}`;A.forEach((c,i)=>{d+=`V${y(c.e)}H${x(i+1)}`});
+  o+=`<path class="exp" d="${d}"/>`;
+  if(ti>=0){const tx=x(ti)+bw/2;o+=`<line class="today" x1="${tx}" x2="${tx}" y1="${T}" y2="${T+ph}"/><text class="lab" x="${tx+4}" y="${T+12}">Hoy</text>`}
+  let pm=-1;A.forEach((c,i)=>{const m=c.d.getMonth();if(m!==pm){pm=m;o+=`<line class="grid" x1="${x(i)}" x2="${x(i)}" y1="${T+ph}" y2="${T+ph+5}"/><text x="${x(i)+2}" y="${T+ph+18}">${MONS[m]}</text>`}});
+  const oi=A.findIndex(c=>key(c.d)===key(C.orig));
+  if(C.absences&&oi>=0){const ox=x(oi)+bw/2;o+=`<path class="orig" d="M${ox-5} ${H-2}l5 -8l5 8z"/>`}
+  const ex=x(N-1)+bw/2;o+=`<path class="endm" d="M${ex-5} ${H-2}l5 -8l5 8z"/>`;
+  svg.innerHTML=o;
+}
 function vApoderado(){
   const k=by(S.apo.kid),names=S.apo.kids.map(first),nm=first(k.id);
   const state=!k.in?['Aún no llega',`Su clase empieza a las ${fmt(S.start)}`,'']:!k.out?['En la academia',`Entró a las ${fmt(k.in)}${late(k)?' · llegó tarde':''}`,'in']:['Ya salió',`Salió a las ${fmt(k.out)}`,''];
@@ -322,7 +399,7 @@ function vApoderado(){
   const arts=S.artworks.filter(a=>a.sid===k.id).slice().reverse();
   const fbs=S.feedback.filter(f=>f.sid===k.id).slice().reverse();
   const feed=S.log.filter(e=>e.id===k.id).sort((x,y)=>y.m-x.m);
-  const jump=[['sec-plan','Clases'],['sec-prog','Programa'],['sec-obras','Obras'],['sec-fb','Comentarios'],['sec-niv','Niveles']];
+  const jump=[['sec-plan','Clases'],['sec-prog','Programa'],['sec-curso','Recorrido'],['sec-obras','Obras'],['sec-fb','Comentarios'],['sec-niv','Niveles']];
   return `<div class="top"><span>Crisart · Apoderados</span><span>Hoy, ${TODAY}</span></div><h1>Hola, ${S.apo.name.split(' ')[0]}</h1><p class="sub">Apoderada de ${names.join(' y ')}</p>
   <div class="kids">${S.apo.kids.map(id=>`<button data-act="kid" data-id="${id}" aria-pressed="${id===k.id}">${first(id)}</button>`).join('')}</div>
   <div class="today"><div class="st">Hoy · Horario Lun/Mié ${fmt(S.start).replace(' p. m.','')}–${fmt(S.end)}</div><div class="big1 ${state[2]}">${state[0]}</div><div>${state[1]}</div>
@@ -330,10 +407,14 @@ function vApoderado(){
   ${feed.length?`<ul class="feed" style="margin-top:10px">${feed.map(e=>`<li><time>${fmt(e.m)}</time><span>${notice(e)}</span></li>`).join('')}</ul>`:''}</div>
   <div class="jump">${jump.map(([id,l])=>`<button data-act="goto" data-t="${id}">${l}</button>`).join('')}</div>
   <h3 class="sec" id="sec-plan">Plan mensual de ${P.month}</h3>
-  <div class="plan"><span class="n">${left}</span><div><b>clases quedan este mes</b><div class="st">Sin contar la de hoy · Próxima: ${NEXT}, ${fmt(S.start)}</div></div><div class="segs" role="img" aria-label="${P.attended} asistidas, ${P.past-P.attended} faltas, hoy, ${left} por venir">${segs}</div><div class="legend"><span>Asistió: ${P.attended}</span><span>Faltó: ${P.past-P.attended}</span><span>Hoy: clase ${P.past+1} de ${P.total}</span></div></div>
+  <div class="plan"><span class="n">${left}</span><div><b>clases quedan este mes</b><div class="st">Sin contar la de hoy · Próxima: ${NEXT}, ${fmt(S.start)}</div></div><div class="segs" style="grid-template-columns:repeat(${P.total},minmax(0,1fr))" role="img" aria-label="${P.attended} asistidas, ${P.past-P.attended} faltas, hoy, ${left} por venir">${segs}</div><div class="legend"><span>Asistió: ${P.attended}</span><span>Faltó: ${P.past-P.attended}</span><span>Hoy: clase ${P.past+1} de ${P.total}</span></div></div>
   <h3 class="sec" id="sec-prog">Programa de ${k.disc}: ${nDone} de ${prog.length} completadas</h3>
   <ol class="path">${path}</ol>
   <p class="trend">${pend.length?`Le falta: ${pend.join(', ')}.`:'¡Está terminando el programa!'}</p>
+  ${(()=>{const C=course(k),pace=C.diff>.4?'Va por encima de lo esperado':C.diff<-.4?'Va un poco por debajo de lo esperado':'Va al ritmo esperado',late2=C.absences?` (${C.absences} ${C.absences===1?'clase':'clases'} más tarde por ${C.absences===1?'una falta':C.absences+' faltas'})`:'';
+    return `<h3 class="sec" id="sec-curso">Recorrido del programa</h3><p class="headline">${pace}. Terminaría el programa el ${fd(C.end,1)}${late2}.</p><div class="st">${C.att} de ${C.total} clases del programa · ${PER_SKILL} clases previstas por habilidad</div>
+    <div class="cfig"><svg role="img" aria-label="Nivel logrado por clase frente al nivel esperado, de ${fd(C.all[0].d)} a ${fd(C.end,1)}"></svg></div>
+    <div class="clegend"><span><i></i>Nivel logrado</span><span><i class="e"></i>Nivel esperado</span><span>× Faltó</span><span>▲ Fin estimado: ${fd(C.end,1)}</span>${C.absences?`<span>△ Fin sin faltas: ${fd(C.orig,1)}</span>`:''}</div>`})()}
   <h3 class="sec" id="sec-obras">Obras de ${nm}</h3>${arts.length?`<div class="gal">${arts.map(a=>`<button class="work" data-act="art-open" data-w="${a.id}"><div class="pic">${pic(a)}</div><b>${esc(a.title)}</b><span class="st">${esc(a.d)} ${gchips(a.grades)}</span></button>`).join('')}</div>`:'<p class="st">Aún no hay obras.</p>'}
   <h3 class="sec" id="sec-fb">Comentarios del profesor</h3>${fbs.length?fbs.map(f=>`<div class="fb"><span class="st">${esc(f.d)} · ${f.src==='art'?`Obra «${esc(f.title)}»`:'Clase'}</span><p>${esc(f.text)}</p></div>`).join(''):'<p class="st">Aún no hay comentarios.</p>'}
   <h3 class="sec" id="sec-niv">Niveles en sus habilidades en curso</h3>${stairs||'<p class="st">Aún no tiene calificaciones en sus habilidades en curso.</p>'}
@@ -388,6 +469,8 @@ function render(){
   bar.innerHTML=carnes||v==='apoderado'||S.closed||v==='escaner'&&S.sheet?'':`<button class="closebtn" data-act="open" data-sheet="close">Cerrar clase</button>`;
   ov.innerHTML=carnes?'':sheet();
   placeCam();
+  if(courseRO){courseRO.disconnect();courseRO=null}
+  const cf=document.querySelector('.cfig');if(cf){courseRO=new ResizeObserver(()=>drawCourse());courseRO.observe(cf);drawCourse()}
   document.getElementById('vlabel').textContent=carnes?'Carnés':VARS.find(x=>x.id===v).l;
   document.getElementById('state').textContent=JSON.stringify({variante:carnes?'carnes':v,camara:cam.on,horaSimulada:fmt(S.clock),cerrada:S.closed,avisos:S.log.length,obras:S.artworks.length,alumnos:S.students.map(s=>({nombre:s.name,entrada:s.in&&fmt(s.in),salida:s.out&&fmt(s.out),manual:s.manual,calificaciones:s.grades}))},null,1);
 }

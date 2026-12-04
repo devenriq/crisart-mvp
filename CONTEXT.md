@@ -81,6 +81,16 @@ The ordered list of Skills of one Discipline (e.g. Drawing: Line & Form, then Pr
 _Avoid_: Curriculum, syllabus, course, plan
 _In the app (es)_: "Programa"
 
+**Planned Pace**:
+How many Lessons the Academy plans for each Skill in a Program, and the Level a Student is expected to reach along the way (Beginning → In Progress → Expected by the end of the Skill). A Student's actual Levels are compared against it.
+_Avoid_: Speed, rhythm, target, ritmo
+_In the app (es)_: "Nivel esperado"
+
+**Estimated End Date**:
+The date a Student would finish their Program: the planned Lessons still to attend, laid out on their Class schedule. Every missed Lesson pushes it one Lesson later.
+_Avoid_: Deadline, graduation date, due date
+_In the app (es)_: "Fin estimado"
+
 **Completed Skill**:
 A Skill in a Student's Program that a Teacher has marked as done, usually after a Grade of Expected or Outstanding. It is the Student's accomplishment that Parents see. The next Skill in the Program then becomes a Focus Skill.
 _Avoid_: Achievement, accomplishment, logro (in Spanish it clashes with the Level names)
