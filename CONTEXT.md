@@ -9,8 +9,8 @@ The app's UI is in Spanish. Code and this glossary use the English terms. Each t
 ### People
 
 **Academy**:
-The art school that uses the platform. It is run by its two Teachers.
-_Avoid_: School, institute, tenant
+An art school that uses the platform. The platform serves many Academies, and each one has its own Teachers, Students, Parents, Programs and data, which no other Academy can see. Crisart's first Academy is run by its two owners, who are also its Teachers.
+_Avoid_: School, institute, tenant (tenant is the technical word for it; in conversation say Academy)
 _In the app (es)_: "Academia"
 
 **Teacher**:
