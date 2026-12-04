@@ -40,6 +40,11 @@ A weekly time slot (e.g. "Mon/Wed 4–6pm") when the same enrolled Students shar
 _Avoid_: Group, course, section
 _In the app (es)_: "Horario" (never "Clase": in Spanish that word means a Lesson)
 
+**Monthly Plan**:
+What a Parent pays each month so a Student can attend a Class. It covers that month's scheduled Lessons (e.g. 8 for Mon/Wed). Lessons left are the scheduled Lessons still to come this month.
+_Avoid_: Subscription, package, membership, enrollment
+_In the app (es)_: "Plan mensual"
+
 **Lesson**:
 One meeting of a Class on a specific date, with a scheduled start time and end time.
 _Avoid_: Session, meeting
@@ -70,6 +75,16 @@ _In the app (es)_: "Disciplina": "Dibujo", "Pintura"
 **Skill**:
 A specific ability within a Discipline that a Teacher grades, such as Shading (Drawing) or Color Mixing (Painting).
 _Avoid_: Sub-skill, criterion, competency
+
+**Program**:
+The ordered list of Skills of one Discipline (e.g. Drawing: Line & Form, then Proportion, then Shading…). Every Student in that Discipline follows the same Program, each at their own pace. A Student's Focus Skills are the Skills they are working on now in their Program.
+_Avoid_: Curriculum, syllabus, course, plan
+_In the app (es)_: "Programa"
+
+**Completed Skill**:
+A Skill in a Student's Program that a Teacher has marked as done, usually after a Grade of Expected or Outstanding. It is the Student's accomplishment that Parents see. The next Skill in the Program then becomes a Focus Skill.
+_Avoid_: Achievement, accomplishment, logro (in Spanish it clashes with the Level names)
+_In the app (es)_: "Habilidad completada"
 _In the app (es)_: "Habilidad"
 
 **Level**:
@@ -86,6 +101,11 @@ _In the app (es)_: "Calificación"
 A piece a Student creates at the Academy. When it is finished, a Teacher records it with a photo and can grade it on the Student's Focus Skills. The Student's Parents see it.
 _Avoid_: Project, piece, work
 _In the app (es)_: "Obra"
+
+**Feedback**:
+A short written comment from a Teacher to a Student's Parents, about one Lesson or one Artwork. It is optional.
+_Avoid_: Note, remark, observation, nota
+_In the app (es)_: "Comentario del profesor"
 
 **Period**:
 A span of time (e.g. a month or a term) that a Teacher uses to summarize a Student's Levels, like a report card.

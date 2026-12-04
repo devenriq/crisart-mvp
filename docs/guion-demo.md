@@ -41,8 +41,10 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 3. Toca un nivel (**A · Logro esperado**) en su habilidad en foco. "Cada alumno avanza a su ritmo, por eso cada uno tiene su propia habilidad en foco."
 4. Escanea otro carné. Muestra lo rápido que es: **dos toques por alumno**.
 5. Cambia a **A · Lista** y **C · Dos pasos**: "¿Cuál les parece más cómoda en plena clase?"
-6. Toca **Subir obra terminada** en Ana y **toma una foto de un dibujo real** (si puedes, uno de sus alumnos). Ponle título y nivel, y guarda.
-7. Toca **Cerrar clase**: quién no marcó salida, quién falta calificar.
+6. En Ana, toca **Marcar como completada** (Sombreado): "Cuando ustedes deciden que ya domina una habilidad, la completan y pasa a la siguiente del programa."
+7. Toca **Comentario** y escribe una frase corta para su apoderado.
+8. Toca **Subir obra** en Ana y **toma una foto de un dibujo real** (si puedes, uno de sus alumnos). Ponle título y nivel, y guarda.
+9. Toca **Cerrar clase**: quién no marcó salida, quién falta calificar.
 
 ---
 
@@ -51,9 +53,11 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 1. Muestra la ventana **D · Apoderado**: "Esto ve la mamá de Ana en su celular."
 2. En la ventana del profesor, **toca el carné de Ana** (o márcale la salida).
 3. En la otra ventana aparece: **"Nuevo aviso: Ana salió de la academia"**.
-4. Muestra **Obras de Ana**: desliza la galería y abre una obra. "Cada obra terminada llega con su foto y su nivel."
-5. Baja a **Progreso**: "Ana subió de *En inicio* a *Logro esperado* en Sombreado desde octubre."
-6. Pregunta: "¿Qué creen que sentiría un apoderado al recibir esto?"
+4. Muestra **Plan mensual**: "Le quedan 5 clases este mes." Y el **Programa**: qué completó, en qué está y qué le falta.
+5. Muestra **Obras de Ana**: desliza la galería y abre una obra. "Cada obra terminada llega con su foto y su nivel."
+6. Muestra **Comentarios del profesor**: el que escribiste hace un momento aparece arriba.
+7. Baja a **Niveles**: "Ana subió de *En inicio* a *Logro esperado* en Sombreado desde octubre."
+8. Pregunta: "¿Qué creen que sentiría un apoderado al recibir esto?"
 
 ---
 
@@ -67,7 +71,9 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 8. ¿Cuántos alumnos tienen por horario, y cuántos horarios por semana?
 9. ¿Quién enseña cada horario? ¿Los dos a la vez o uno cada uno?
 10. ¿Los alumnos necesitan entrar a la app, o basta con los apoderados?
-11. De todo lo que vieron, ¿qué usarían de verdad? ¿Qué no usarían?
+11. ¿Cuál es el orden de habilidades de su programa de Dibujo y de Pintura? ¿Quién decide cuándo una habilidad está completada?
+12. El plan mensual: ¿cuántas clases incluye? Si un alumno falta, ¿puede recuperar la clase?
+13. De todo lo que vieron, ¿qué usarían de verdad? ¿Qué no usarían?
 
 ---
 
@@ -95,6 +101,8 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 | 8. Alumnos y horarios | |
 | 9. Quién enseña cada horario | |
 | 10. ¿Alumnos entran a la app? | |
-| 11. Qué usarían / qué no | |
+| 11. Programa y habilidad completada | |
+| 12. Plan mensual y recuperaciones | |
+| 13. Qué usarían / qué no | |
 | Vista favorita (A / B / C) | |
 | Siguiente paso acordado | |
