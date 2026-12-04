@@ -61,6 +61,14 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 
 ---
 
+## 3b. Demo: alertas para ustedes (3 min)
+
+1. Cambia a **E · Academia**: "Esta pantalla es para ustedes, no para los apoderados."
+2. **Diego** va por debajo del ritmo esperado; **Bruno** faltó dos clases seguidas: "Con esto pueden llamar al apoderado antes de que el alumno se retire."
+3. Pregunta: "¿Hoy cómo se enteran de que un alumno está por dejar la academia?"
+
+---
+
 ## 4. Validación (10 min). Pregunta DESPUÉS de mostrar
 
 5. ¿Estas habilidades son las que ustedes evalúan? ¿Cuáles faltan o sobran?

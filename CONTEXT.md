@@ -28,6 +28,11 @@ An adult responsible for one or more Students. A Parent has their own login, sep
 _Avoid_: Guardian, tutor, family
 _In the app (es)_: "Apoderado" / "Apoderada"
 
+**Alert**:
+A heads-up for the Teachers about a Student who needs attention: falling behind the Planned Pace, missing Lessons in a row, or missing records today (no arrival, no Grade, no departure). Unlike a Notice, it goes to the Academy, not to Parents.
+_Avoid_: Warning, flag, notification
+_In the app (es)_: "Alerta"
+
 **Notice**:
 A message a Parent receives when something happens to one of their Students: an arrival, a departure, or a new Grade.
 _Avoid_: Notification, alert, message
