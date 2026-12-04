@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE, throwaway. Question: which Lesson screen lets a Teacher record Attendance (QR) and grade Focus Skills fastest on a phone?
+     Three variants on one page, switchable via #lista, #escaner, #pasos and the floating bottom bar. QR scanning is SIMULATED (tap a Student Card). -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crisart Lesson Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm and quick: a Teacher mid-class with one free hand
+   IDEA the academy's paper attendance register, turned into a phone app
+   PICTURE the live roster itself; Student Cards drawn as small QR cards; a viewfinder in variant B
+   COLOUR pure white paper, graphite ink, cobalt paint for Levels, ochre only for warnings
+   TYPE Figtree 800 for titles + Figtree for text
+   LAYOUT one phone-width column (max 480px) centred; on a laptop the same column with air around it */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#1b1c1f,#ecedef);--mute:light-dark(#5d6168,#a3a7ae);--line:light-dark(#e4e5e8,#2c2e33);--panel:light-dark(#f4f5f7,#1b1d21);--cobalt:light-dark(#1f4fd1,#88a4ff);--on:light-dark(#ffffff,#0d1020);--soft:light-dark(#e8eefc,#1e2740);--ochre:light-dark(#8a6400,#f2c33a);--ochrebg:light-dark(#fff4d1,#33290d);--ok:light-dark(#18794a,#4cc38a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:44px;padding:0 14px}
+button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+button:disabled{opacity:.35;cursor:not-allowed}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 150px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;color:var(--mute);font-size:14px}
+.clock{border-style:dashed;font-size:14px;min-height:36px;white-space:nowrap}
+h1{font-size:clamp(26px,7vw,32px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.primary{background:var(--cobalt);color:var(--on);border-color:var(--cobalt);font-weight:600;width:100%;min-height:52px;font-size:17px}
+.row{border-bottom:1px solid var(--line);padding:12px 0}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.name{font-weight:600;font-size:17px}
+.st{font-size:14px;color:var(--mute)}
+.late{color:var(--ochre);font-weight:600}
+.warn{background:var(--ochrebg);color:var(--ochre);border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
+.abs{color:var(--mute);font-style:italic}
+.mini{min-height:40px;font-size:14px;white-space:nowrap}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:8px}
+.skill .lab{font-size:14px}
+.lv{display:flex;gap:6px}
+.lv button{min-width:44px;padding:0 8px;font-weight:600}
+.lv button[aria-pressed=true]{background:var(--cobalt);color:var(--on);border-color:var(--cobalt)}
+.lvname{font-size:13px;color:var(--cobalt);text-align:right;grid-column:1/-1;margin-top:-2px}
+.bar{position:fixed;left:0;right:0;bottom:64px;padding:0 16px;pointer-events:none}
+.bar>div{max-width:448px;margin:0 auto;pointer-events:auto}
+.closebtn{width:100%;min-height:50px;font-weight:600;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.closed{background:var(--soft);color:var(--cobalt);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.scrim{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px 16px 24px;max-height:88%;overflow:auto}
+.sheet h2{font-size:22px;margin:0 0 6px;line-height:1.15}
+.vf{position:relative;background:#111;border-radius:16px;height:200px;overflow:hidden;margin:6px 0 12px}
+.vf i{position:absolute;width:34px;height:34px;border:4px solid #fff}
+.vf i:nth-child(1){top:28px;left:22%;border-right:0;border-bottom:0}
+.vf i:nth-child(2){top:28px;right:22%;border-left:0;border-bottom:0}
+.vf i:nth-child(3){bottom:28px;left:22%;border-right:0;border-top:0}
+.vf i:nth-child(4){bottom:28px;right:22%;border-left:0;border-top:0}
+.vf b{position:absolute;left:22%;right:22%;height:2px;background:#ff5a5a;top:50%;animation:sweep 2.2s ease-in-out infinite alternate}
+.vf span{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#ddd;font-size:13px}
+@keyframes sweep{from{top:34px}to{top:162px}}
+@media(prefers-reduced-motion:reduce){.vf b{animation:none}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;min-height:96px;border-radius:12px;font-size:13px}
+.card svg{width:44px;height:44px}
+.card.done{opacity:.45}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{border:0;background:none}
+.tabs button[aria-pressed=true]{background:var(--bg);font-weight:600;box-shadow:0 1px 3px #0002}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;min-height:104px;text-align:left;border-radius:14px}
+.tile.in{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.tile.out{background:var(--panel)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--cobalt);display:grid;place-items:center;font-weight:800;font-size:14px}
+.big .lv button{flex:1;min-height:60px;font-size:18px}
+.big .lv{width:100%}
+.big .skill{grid-template-columns:1fr}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.nav button{flex:1}
+.dots{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:12px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--line)}
+.dot.in{background:var(--ok)}
+.dot.out{background:var(--mute)}
+.sum li{margin:4px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:124px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:center;z-index:30;font-size:15px;width:max-content;max-width:calc(100% - 32px)}
+.toast button{background:none;border:0;color:var(--bg);font-weight:600;text-decoration:underline;min-height:36px}
+.switch{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#ff2d87;color:#fff;border-radius:999px;padding:4px;z-index:40;box-shadow:0 4px 14px #0004;font-size:14px;font-weight:600;white-space:nowrap}
+.switch button{background:none;border:0;color:#fff;min-height:40px;min-width:40px;font-size:18px}
+.dev{margin-top:28px;font-size:13px;color:var(--mute)}
+.dev pre{background:var(--panel);padding:10px;border-radius:10px;overflow-x:auto;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="app"></div>
+  <details class="dev"><summary>Estado del prototipo (datos de ejemplo)</summary><pre id="state"></pre></details>
+</div>
+<div class="bar"><div id="bar"></div></div>
+<div id="ov"></div>
+<div id="toast"></div>
+<nav class="switch" aria-label="Cambiar variante del prototipo"><button data-act="prev" aria-label="Variante anterior">‹</button><span id="vlabel"></span><button data-act="next" aria-label="Variante siguiente">›</button></nav>
+<script>
+{
+const LV=[{k:'C',t:'En inicio'},{k:'B',t:'En proceso'},{k:'A',t:'Logro esperado'},{k:'AD',t:'Logro destacado'}];
+const VARS=[{id:'lista',l:'A · Lista'},{id:'escaner',l:'B · Escáner primero'},{id:'pasos',l:'C · Dos pasos'}];
+const mk=(id,name,disc,focus)=>({id,name,disc,focus,in:null,out:null,manual:false,grades:{}});
+const S={clock:16*60+10,start:16*60,end:18*60,closed:false,sheet:null,cur:null,tab:'asis',idx:0,students:[
+  mk('ana','Ana Quispe','Dibujo',['Sombreado']),
+  mk('bruno','Bruno Salas','Pintura',['Mezcla de color','Pincelada']),
+  mk('carla','Carla Mendoza','Dibujo',['Proporción']),
+  mk('diego','Diego Huamán','Pintura',['Composición']),
+  mk('elena','Elena Torres','Dibujo',['Línea y forma','Sombreado']),
+  mk('fabian','Fabián Rojas','Pintura',['Mezcla de color'])]};
+const by=id=>S.students.find(s=>s.id===id);
+by('ana').in=15*60+58;by('ana').grades['Sombreado']='A';
+by('carla').in=16*60+6;
+let undo=null,toastTimer=null;
+const app=document.getElementById('app'),ov=document.getElementById('ov'),bar=document.getElementById('bar'),tEl=document.getElementById('toast');
+const fmt=m=>{const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return ((h+11)%12+1)+':'+mm+(h>=12?' p. m.':' a. m.')};
+const ini=n=>n.split(' ').map(w=>w[0]).join('');
+const variant=()=>{const h=location.hash.slice(1);return VARS.some(v=>v.id===h)?h:'lista'};
+const late=s=>s.in!==null&&s.in>S.start;
+function status(s){
+  if(!s.in)return '<span class="abs">Sin entrada</span>';
+  return 'Entrada '+fmt(s.in)+(s.manual?' (manual)':'')+(late(s)?' · <span class="late">tarde</span>':'')+' · Salida '+(s.out?fmt(s.out):'—');
+}
+function qr(id){
+  let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)%2147483647||1,r='';
+  for(let y=0;y<7;y++)for(let x=0;x<7;x++){seed=seed*16807%2147483647;const corner=(x<2&&y<2)||(x>4&&y<2)||(x<2&&y>4);if(corner||seed%2)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+  return `<svg viewBox="-.5 -.5 8 8" fill="currentColor" aria-hidden="true">${r}</svg>`;
+}
+function levels(s,sk){
+  const cur=s.grades[sk];
+  return `<div class="skill"><span class="lab">${sk}</span><div class="lv">${LV.map(l=>`<button data-act="grade" data-id="${s.id}" data-sk="${sk}" data-lv="${l.k}" aria-pressed="${cur===l.k}" ${s.in?'':'disabled'} title="${l.t}">${l.k}</button>`).join('')}</div>${cur?`<span class="lvname">${LV.find(l=>l.k===cur).t}</span>`:''}</div>`;
+}
+function cardsGrid(){
+  return `<div class="cards">${S.students.map(s=>`<button class="card ${s.in&&s.out?'done':''}" data-act="scan" data-id="${s.id}">${qr(s.id)}<span>${s.name.split(' ')[0]}</span></button>`).join('')}</div><p class="hint">Simulado: toca un carné como si lo escanearas. 1.er escaneo = entrada, 2.º = salida.</p>`;
+}
+const head=()=>`<div class="top"><span>Crisart · Hoy, Lun</span><button class="clock" data-act="clock" title="Control del prototipo">Hora simulada ${fmt(S.clock)} · +5 min</button></div><h1>Horario Lun/Mié ${fmt(S.start).replace(' p. m.','')}–${fmt(S.end)}</h1><p class="sub">${S.students.filter(s=>s.in).length} de ${S.students.length} presentes</p>${S.closed?'<div class="closed">Clase cerrada. Las calificaciones quedaron guardadas.</div>':''}`;
+function vLista(){
+  return head()+`<button class="primary" data-act="open" data-sheet="scan">Escanear carné</button>`+S.students.map(s=>`<div class="row"><div class="rhead"><div><div class="name">${s.name}</div><div class="st">${status(s)}</div></div>${!s.in?`<button class="mini" data-act="manual" data-id="${s.id}">Entrada manual</button>`:!s.out?`<button class="mini" data-act="manual" data-id="${s.id}">Salida</button>`:''}</div>${s.focus.map(sk=>levels(s,sk)).join('')}</div>`).join('');
+}
+function vEscaner(){
+  return head()+`<div class="vf"><i></i><i></i><i></i><i></i><b></b><span>Apunta al carné del alumno</span></div>`+cardsGrid()+`<div class="dots">${S.students.map(s=>`<span><span class="dot ${s.out?'out':s.in?'in':''}"></span>${s.name.split(' ')[0]}</span>`).join('')}</div>`;
+}
+function vPasos(){
+  const pres=S.students.filter(s=>s.in);
+  let body;
+  if(S.tab==='asis'){
+    body=`<button class="primary" data-act="open" data-sheet="scan">Escanear carné</button><div class="tiles" style="margin-top:12px">${S.students.map(s=>`<button class="tile ${s.out?'out':s.in?'in':''}" data-act="manual" data-id="${s.id}"><span class="av">${ini(s.name)}</span><b>${s.name}</b><span class="st">${s.out?'Salió '+fmt(s.out):s.in?'Entró '+fmt(s.in)+(late(s)?' · <span class="late">tarde</span>':''):'Toca para entrada manual'}</span></button>`).join('')}</div>`;
+  }else if(!pres.length){body='<p class="sub">Nadie tiene entrada todavía. Registra la asistencia primero.</p>'}
+  else{
+    S.idx=Math.min(S.idx,pres.length-1);const s=pres[S.idx];
+    body=`<p class="sub">${S.idx+1} de ${pres.length} · ${s.disc}</p><h2 style="font-size:24px;margin:0 0 4px">${s.name}</h2><div class="st">${status(s)}</div><div class="big">${s.focus.map(sk=>levels(s,sk)).join('')}</div><div class="nav"><button data-act="step" data-d="-1" ${S.idx?'':'disabled'}>Anterior</button><button data-act="step" data-d="1" ${S.idx<pres.length-1?'':'disabled'}>Siguiente</button></div>`;
+  }
+  return head()+`<div class="tabs"><button data-act="tab" data-t="asis" aria-pressed="${S.tab==='asis'}">Asistencia</button><button data-act="tab" data-t="cal" aria-pressed="${S.tab==='cal'}">Calificar</button></div>`+body;
+}
+function sheet(){
+  if(S.sheet==='scan')return `<div class="scrim" data-act="shut"><div class="sheet"><h2>Escanear carné</h2><div class="vf"><i></i><i></i><i></i><i></i><b></b><span>Apunta al carné del alumno</span></div>${cardsGrid()}<button style="width:100%;margin-top:12px" data-act="shut">Listo</button></div></div>`;
+  if(S.sheet==='student'){const s=by(S.cur);return `<div class="scrim" data-act="shut"><div class="sheet"><h2>${s.name}</h2><div class="st">${status(s)}</div><div class="big">${s.focus.map(sk=>levels(s,sk)).join('')}</div><button class="primary" style="margin-top:16px" data-act="shut">Listo, seguir escaneando</button></div></div>`}
+  if(S.sheet==='close'){
+    const abs=S.students.filter(s=>!s.in),noOut=S.students.filter(s=>s.in&&!s.out),noGr=S.students.filter(s=>s.in&&s.focus.some(sk=>!s.grades[sk]));
+    const li=(arr,extra)=>arr.length?`<ul class="sum">${arr.map(s=>`<li>${s.name}${extra?extra(s):''}</li>`).join('')}</ul>`:'<p class="st">Ninguno</p>';
+    return `<div class="scrim" data-act="shut"><div class="sheet"><h2>Cerrar clase</h2><p class="st">Revisa antes de cerrar.</p><h3>Ausentes (${abs.length})</h3>${li(abs)}<h3><span class="warn">⚠ Sin salida (${noOut.length})</span></h3>${li(noOut,s=>` <button class="mini" data-act="manual" data-id="${s.id}">Registrar salida</button>`)}<h3>Sin calificar (${noGr.length})</h3>${li(noGr)}<button class="primary" style="margin-top:12px" data-act="confirm">Confirmar cierre</button></div></div>`;
+  }
+  return '';
+}
+function render(){
+  const v=variant();
+  app.innerHTML=v==='lista'?vLista():v==='escaner'?vEscaner():vPasos();
+  bar.innerHTML=S.closed||v==='escaner'&&S.sheet?'':`<button class="closebtn" data-act="open" data-sheet="close">Cerrar clase</button>`;
+  ov.innerHTML=sheet();
+  document.getElementById('vlabel').textContent=VARS.find(x=>x.id===v).l;
+  document.getElementById('state').textContent=JSON.stringify({variante:v,horaSimulada:fmt(S.clock),cerrada:S.closed,alumnos:S.students.map(s=>({nombre:s.name,entrada:s.in&&fmt(s.in),salida:s.out&&fmt(s.out),manual:s.manual,calificaciones:s.grades}))},null,1);
+}
+function toast(msg){
+  tEl.innerHTML=`<div class="toast" role="status"><span>${msg}</span>${undo?'<button data-act="undo">Deshacer</button>':''}</div>`;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>{tEl.innerHTML='';undo=null},4000);
+}
+function record(id,manual){
+  const s=by(id);undo={id,prev:JSON.stringify(s)};
+  if(!s.in){s.in=S.clock;s.manual=manual;toast(`Entrada · ${s.name.split(' ')[0]} · ${fmt(S.clock)}`)}
+  else if(!s.out){s.out=S.clock;toast(`Salida · ${s.name.split(' ')[0]} · ${fmt(S.clock)}`)}
+  else{undo=null;toast(`${s.name.split(' ')[0]} ya tiene entrada y salida`)}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='shut'&&b.classList.contains('scrim')&&e.target!==b)return;
+  if(a==='next'||a==='prev'){cycle(a==='next'?1:-1);return}
+  if(a==='clock')S.clock+=5;
+  if(a==='open')S.sheet=b.dataset.sheet;
+  if(a==='shut')S.sheet=null;
+  if(a==='scan'){record(b.dataset.id,false);if(variant()==='escaner'&&by(b.dataset.id).in&&!by(b.dataset.id).out){S.sheet='student';S.cur=b.dataset.id}}
+  if(a==='manual')record(b.dataset.id,true);
+  if(a==='grade'){const s=by(b.dataset.id),sk=b.dataset.sk;s.grades[sk]=s.grades[sk]===b.dataset.lv?undefined:b.dataset.lv;if(!s.grades[sk])delete s.grades[sk]}
+  if(a==='tab'){S.tab=b.dataset.t;S.idx=0}
+  if(a==='step')S.idx+=Number(b.dataset.d);
+  if(a==='confirm'){S.closed=true;S.sheet=null}
+  if(a==='undo'&&undo){Object.assign(by(undo.id),JSON.parse(undo.prev));undo=null;tEl.innerHTML=''}
+  render();
+});
+function cycle(d){const i=VARS.findIndex(v=>v.id===variant());S.sheet=null;location.hash=VARS[(i+d+VARS.length)%VARS.length].id}
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,[contenteditable]'))return;
+  if(e.key==='ArrowRight')cycle(1);
+  if(e.key==='ArrowLeft')cycle(-1);
+  if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}
+});
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>

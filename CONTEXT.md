@@ -1,0 +1,88 @@
+# Crisart
+
+A platform for a small art academy where students and their parents follow the student's learning, and the academy shares its activity.
+
+## Language
+
+The app's UI is in Spanish. Code and this glossary use the English terms. Each term lists the Spanish word the app shows.
+
+### People
+
+**Academy**:
+The art school that uses the platform. It is run by its two Teachers.
+_Avoid_: School, institute, tenant
+_In the app (es)_: "Academia"
+
+**Teacher**:
+A person who teaches classes at the Academy. The Academy's owners are also its Teachers.
+_Avoid_: Instructor, professor, tutor
+_In the app (es)_: "Profesor" / "Profesora"
+
+**Student**:
+A person, usually a child, who takes classes at the Academy.
+_Avoid_: Kid, pupil, learner
+_In the app (es)_: "Alumno" / "Alumna"
+
+**Parent**:
+An adult responsible for one or more Students. A Parent has their own login, separate from the Student's.
+_Avoid_: Guardian, tutor, family
+_In the app (es)_: "Apoderado" / "Apoderada"
+
+### Teaching
+
+**Class**:
+A weekly time slot (e.g. "Mon/Wed 4–6pm") when the same enrolled Students share the room. They share the time, not the content: each Student works on their own Skills at their own pace while the Teacher moves between them.
+_Avoid_: Group, course, section
+_In the app (es)_: "Horario" (never "Clase": in Spanish that word means a Lesson)
+
+**Lesson**:
+One meeting of a Class on a specific date, with a scheduled start time and end time.
+_Avoid_: Session, meeting
+_In the app (es)_: "Clase"
+
+**Focus Skill**:
+One of the one or two Skills a Student is currently working on. It stays the same from Lesson to Lesson until a Teacher changes it. In a Lesson, a Teacher grades each present Student only on that Student's Focus Skills.
+_Avoid_: Objective, topic, goal
+_In the app (es)_: "Habilidad en foco"
+
+**Attendance**:
+A Student's arrival time and departure time at a Lesson. A Teacher records each one by scanning the Student's Card. A Student with no arrival time is absent.
+_Avoid_: Assistance, check-in
+_In the app (es)_: "Asistencia", with "Entrada" (arrival) and "Salida" (departure)
+
+**Student Card**:
+A card with a QR code that the Academy gives each Student. It identifies that Student when a Teacher scans it.
+_Avoid_: Badge, ID, pass
+_In the app (es)_: "Carné"
+
+### Assessment
+
+**Discipline**:
+A broad art form the Academy teaches: Drawing or Painting. Each Discipline groups its own Skills.
+_Avoid_: Skill, subject, category
+_In the app (es)_: "Disciplina": "Dibujo", "Pintura"
+
+**Skill**:
+A specific ability within a Discipline that a Teacher grades, such as Shading (Drawing) or Color Mixing (Painting).
+_Avoid_: Sub-skill, criterion, competency
+_In the app (es)_: "Habilidad"
+
+**Level**:
+How far a Student has developed a Skill, on a four-step scale (lowest to highest): Beginning, In Progress, Expected, Outstanding. It follows the scale Peruvian schools use, so Apoderados already know it.
+_Avoid_: Score, mark, rating
+_In the app (es)_: "Nivel": "En inicio" (C), "En proceso" (B), "Logro esperado" (A), "Logro destacado" (AD)
+
+**Grade**:
+A Level that a Teacher gives a Student for one Skill. Each Grade belongs to exactly one of these: a Lesson, an Artwork, or a Period.
+_Avoid_: Evaluation, assessment, note, nota
+_In the app (es)_: "Calificación"
+
+**Artwork**:
+A piece a Student creates at the Academy. A Teacher can grade it when it is finished.
+_Avoid_: Project, piece, work
+_In the app (es)_: "Obra"
+
+**Period**:
+A span of time (e.g. a month or a term) that a Teacher uses to summarize a Student's Levels, like a report card.
+_Avoid_: Term, quarter, cycle
+_In the app (es)_: "Periodo"
