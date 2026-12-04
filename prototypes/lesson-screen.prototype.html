@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- PROTOTYPE, throwaway. Question: which Lesson screen lets a Teacher record Attendance (QR) and grade Focus Skills fastest on a phone?
-     Three variants on one page, switchable via #lista, #escaner, #pasos and the floating bottom bar. QR scanning is SIMULATED (tap a Student Card). -->
+     Three variants on one page, switchable via #lista, #escaner, #pasos and the floating bottom bar.
+     QR scanning uses the real camera (getUserMedia + jsQR, needs HTTPS). Tapping a card still simulates a scan. Real QR Student Cards live at #carnes. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -51,7 +52,16 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.05;letter-spacing:-.02em;margin:
 .scrim{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet{background:var(--bg);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px 16px 24px;max-height:88%;overflow:auto}
 .sheet h2{font-size:22px;margin:0 0 6px;line-height:1.15}
-.vf{position:relative;background:#111;border-radius:16px;height:200px;overflow:hidden;margin:6px 0 12px}
+.vf{position:relative;background:#111;border-radius:16px;height:240px;overflow:hidden;margin:6px 0 12px}
+.camv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf i,.vf b,.vf span{z-index:1}
+.camon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:#fff;color:#111;border:0;font-weight:600;white-space:nowrap}
+.toplinks{display:flex;gap:12px;align-items:center}
+.toplinks a{color:var(--cobalt);font-weight:600}
+.qrcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.qrcard{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:#fff;color:#111}
+.qrcard svg{width:100%;max-width:180px;height:auto;display:block;margin:0 auto 6px}
+.qrcard small{color:#555}
 .vf i{position:absolute;width:34px;height:34px;border:4px solid #fff}
 .vf i:nth-child(1){top:28px;left:22%;border-right:0;border-bottom:0}
 .vf i:nth-child(2){top:28px;right:22%;border-left:0;border-bottom:0}
@@ -59,7 +69,7 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.05;letter-spacing:-.02em;margin:
 .vf i:nth-child(4){bottom:28px;right:22%;border-left:0;border-top:0}
 .vf b{position:absolute;left:22%;right:22%;height:2px;background:#ff5a5a;top:50%;animation:sweep 2.2s ease-in-out infinite alternate}
 .vf span{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#ddd;font-size:13px}
-@keyframes sweep{from{top:34px}to{top:162px}}
+@keyframes sweep{from{top:34px}to{top:202px}}
 @media(prefers-reduced-motion:reduce){.vf b{animation:none}}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;min-height:96px;border-radius:12px;font-size:13px}
@@ -101,6 +111,8 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.05;letter-spacing:-.02em;margin:
 <div id="ov"></div>
 <div id="toast"></div>
 <nav class="switch" aria-label="Cambiar variante del prototipo"><button data-act="prev" aria-label="Variante anterior">‹</button><span id="vlabel"></span><button data-act="next" aria-label="Variante siguiente">›</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
 const LV=[{k:'C',t:'En inicio'},{k:'B',t:'En proceso'},{k:'A',t:'Logro esperado'},{k:'AD',t:'Logro destacado'}];
@@ -117,6 +129,9 @@ const by=id=>S.students.find(s=>s.id===id);
 by('ana').in=15*60+58;by('ana').grades['Sombreado']='A';
 by('carla').in=16*60+6;
 let undo=null,toastTimer=null;
+const cam={on:false,stream:null,msg:'Apunta al carné del alumno',last:{},next:0};
+const video=document.createElement('video');video.setAttribute('playsinline','');video.setAttribute('muted','');video.muted=true;video.className='camv';
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
 const app=document.getElementById('app'),ov=document.getElementById('ov'),bar=document.getElementById('bar'),tEl=document.getElementById('toast');
 const fmt=m=>{const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return ((h+11)%12+1)+':'+mm+(h>=12?' p. m.':' a. m.')};
 const ini=n=>n.split(' ').map(w=>w[0]).join('');
@@ -126,7 +141,14 @@ function status(s){
   if(!s.in)return '<span class="abs">Sin entrada</span>';
   return 'Entrada '+fmt(s.in)+(s.manual?' (manual)':'')+(late(s)?' · <span class="late">tarde</span>':'')+' · Salida '+(s.out?fmt(s.out):'—');
 }
+const QR_PREFIX='crisart:alumno:';
 function qr(id){
+  if(window.qrcode){
+    const q=qrcode(0,'M');q.addData(QR_PREFIX+id);q.make();
+    const n=q.getModuleCount();let r='';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`;
+    return `<svg viewBox="-2 -2 ${n+4} ${n+4}" aria-hidden="true" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><g fill="#000">${r}</g></svg>`;
+  }
   let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)%2147483647||1,r='';
   for(let y=0;y<7;y++)for(let x=0;x<7;x++){seed=seed*16807%2147483647;const corner=(x<2&&y<2)||(x>4&&y<2)||(x<2&&y>4);if(corner||seed%2)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
   return `<svg viewBox="-.5 -.5 8 8" fill="currentColor" aria-hidden="true">${r}</svg>`;
@@ -136,14 +158,18 @@ function levels(s,sk){
   return `<div class="skill"><span class="lab">${sk}</span><div class="lv">${LV.map(l=>`<button data-act="grade" data-id="${s.id}" data-sk="${sk}" data-lv="${l.k}" aria-pressed="${cur===l.k}" ${s.in?'':'disabled'} title="${l.t}">${l.k}</button>`).join('')}</div>${cur?`<span class="lvname">${LV.find(l=>l.k===cur).t}</span>`:''}</div>`;
 }
 function cardsGrid(){
-  return `<div class="cards">${S.students.map(s=>`<button class="card ${s.in&&s.out?'done':''}" data-act="scan" data-id="${s.id}">${qr(s.id)}<span>${s.name.split(' ')[0]}</span></button>`).join('')}</div><p class="hint">Simulado: toca un carné como si lo escanearas. 1.er escaneo = entrada, 2.º = salida.</p>`;
+  return `<div class="cards">${S.students.map(s=>`<button class="card ${s.in&&s.out?'done':''}" data-act="scan" data-id="${s.id}">${qr(s.id)}<span>${s.name.split(' ')[0]}</span></button>`).join('')}</div><p class="hint">Sin cámara: toca un carné para simular el escaneo. 1.er escaneo = entrada, 2.º = salida.</p>`;
 }
-const head=()=>`<div class="top"><span>Crisart · Hoy, Lun</span><button class="clock" data-act="clock" title="Control del prototipo">Hora simulada ${fmt(S.clock)} · +5 min</button></div><h1>Horario Lun/Mié ${fmt(S.start).replace(' p. m.','')}–${fmt(S.end)}</h1><p class="sub">${S.students.filter(s=>s.in).length} de ${S.students.length} presentes</p>${S.closed?'<div class="closed">Clase cerrada. Las calificaciones quedaron guardadas.</div>':''}`;
+const vf=()=>`<div class="vf"><i></i><i></i><i></i><i></i>${cam.on?'<b></b>':''}<span id="cammsg">${cam.msg}</span>${cam.on?'':'<button class="camon" data-act="cam">Activar cámara</button>'}</div>`;
+function vCarnes(){
+  return `<div class="top"><span>Crisart</span><a href="#lista" style="color:var(--cobalt);font-weight:600">← Volver a la clase</a></div><h1>Carnés de alumnos</h1><p class="sub">Ábrelos en otra pantalla o imprímelos, y escanéalos con el celular desde la clase.</p><div class="qrcards">${S.students.map(s=>`<div class="qrcard">${qr(s.id)}<b>${s.name}</b><br><small>${s.disc}</small></div>`).join('')}</div>`;
+}
+const head=()=>`<div class="top"><span class="toplinks">Crisart · Hoy, Lun <a href="#carnes">Carnés</a></span><button class="clock" data-act="clock" title="Control del prototipo">Hora simulada ${fmt(S.clock)} · +5 min</button></div><h1>Horario Lun/Mié ${fmt(S.start).replace(' p. m.','')}–${fmt(S.end)}</h1><p class="sub">${S.students.filter(s=>s.in).length} de ${S.students.length} presentes</p>${S.closed?'<div class="closed">Clase cerrada. Las calificaciones quedaron guardadas.</div>':''}`;
 function vLista(){
   return head()+`<button class="primary" data-act="open" data-sheet="scan">Escanear carné</button>`+S.students.map(s=>`<div class="row"><div class="rhead"><div><div class="name">${s.name}</div><div class="st">${status(s)}</div></div>${!s.in?`<button class="mini" data-act="manual" data-id="${s.id}">Entrada manual</button>`:!s.out?`<button class="mini" data-act="manual" data-id="${s.id}">Salida</button>`:''}</div>${s.focus.map(sk=>levels(s,sk)).join('')}</div>`).join('');
 }
 function vEscaner(){
-  return head()+`<div class="vf"><i></i><i></i><i></i><i></i><b></b><span>Apunta al carné del alumno</span></div>`+cardsGrid()+`<div class="dots">${S.students.map(s=>`<span><span class="dot ${s.out?'out':s.in?'in':''}"></span>${s.name.split(' ')[0]}</span>`).join('')}</div>`;
+  return head()+`${vf()}`+cardsGrid()+`<div class="dots">${S.students.map(s=>`<span><span class="dot ${s.out?'out':s.in?'in':''}"></span>${s.name.split(' ')[0]}</span>`).join('')}</div>`;
 }
 function vPasos(){
   const pres=S.students.filter(s=>s.in);
@@ -158,7 +184,7 @@ function vPasos(){
   return head()+`<div class="tabs"><button data-act="tab" data-t="asis" aria-pressed="${S.tab==='asis'}">Asistencia</button><button data-act="tab" data-t="cal" aria-pressed="${S.tab==='cal'}">Calificar</button></div>`+body;
 }
 function sheet(){
-  if(S.sheet==='scan')return `<div class="scrim" data-act="shut"><div class="sheet"><h2>Escanear carné</h2><div class="vf"><i></i><i></i><i></i><i></i><b></b><span>Apunta al carné del alumno</span></div>${cardsGrid()}<button style="width:100%;margin-top:12px" data-act="shut">Listo</button></div></div>`;
+  if(S.sheet==='scan')return `<div class="scrim" data-act="shut"><div class="sheet"><h2>Escanear carné</h2>${vf()}${cardsGrid()}<button style="width:100%;margin-top:12px" data-act="shut">Listo</button></div></div>`;
   if(S.sheet==='student'){const s=by(S.cur);return `<div class="scrim" data-act="shut"><div class="sheet"><h2>${s.name}</h2><div class="st">${status(s)}</div><div class="big">${s.focus.map(sk=>levels(s,sk)).join('')}</div><button class="primary" style="margin-top:16px" data-act="shut">Listo, seguir escaneando</button></div></div>`}
   if(S.sheet==='close'){
     const abs=S.students.filter(s=>!s.in),noOut=S.students.filter(s=>s.in&&!s.out),noGr=S.students.filter(s=>s.in&&s.focus.some(sk=>!s.grades[sk]));
@@ -167,13 +193,57 @@ function sheet(){
   }
   return '';
 }
+async function startCam(){
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){cam.msg='La cámara necesita HTTPS. Abre la versión de GitHub Pages.';render();return}
+  if(!window.jsQR){cam.msg='No cargó el lector de QR. Revisa tu conexión.';render();return}
+  try{
+    cam.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    video.srcObject=cam.stream;cam.on=true;cam.msg='Apunta al carné del alumno';render();loop();
+  }catch(err){
+    cam.msg=err.name==='NotAllowedError'?'Permiso de cámara denegado. Actívalo en los ajustes del navegador.':'No se pudo abrir la cámara ('+err.name+').';render();
+  }
+}
+function stopCam(){
+  if(cam.stream)cam.stream.getTracks().forEach(t=>t.stop());
+  cam.stream=null;cam.on=false;video.srcObject=null;
+}
+function setMsg(m){cam.msg=m;const el=document.getElementById('cammsg');if(el)el.textContent=m}
+function loop(){
+  if(!cam.on)return;
+  requestAnimationFrame(loop);
+  const now=Date.now();
+  if(now<cam.next||video.readyState<2||!video.videoWidth||S.sheet==='student')return;
+  cam.next=now+150;
+  const w=480,h=Math.round(video.videoHeight/video.videoWidth*w);
+  cv.width=w;cv.height=h;cx.drawImage(video,0,0,w,h);
+  const r=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'attemptBoth'});
+  if(!r)return;
+  const id=r.data.startsWith(QR_PREFIX)?r.data.slice(QR_PREFIX.length):null;
+  if(!id||!by(id)){setMsg('Este QR no es un carné de Crisart');cam.next=now+1500;return}
+  if(cam.last[id]&&now-cam.last[id]<15000){cam.next=now+800;return}
+  cam.last[id]=now;cam.next=now+1500;
+  if(navigator.vibrate)navigator.vibrate(80);
+  onScan(id);render();
+  setMsg('Leído: '+by(id).name+'. Apunta al siguiente carné');
+}
+function onScan(id){
+  record(id,false);
+  const s=by(id);
+  if(variant()==='escaner'&&location.hash!=='#carnes'&&s.in&&!s.out){S.sheet='student';S.cur=id}
+}
+function placeCam(){
+  const slot=document.querySelector('.vf');
+  if(slot&&cam.on){slot.prepend(video);video.play().catch(()=>{})}
+  else if(!slot&&cam.on)stopCam();
+}
 function render(){
-  const v=variant();
-  app.innerHTML=v==='lista'?vLista():v==='escaner'?vEscaner():vPasos();
-  bar.innerHTML=S.closed||v==='escaner'&&S.sheet?'':`<button class="closebtn" data-act="open" data-sheet="close">Cerrar clase</button>`;
-  ov.innerHTML=sheet();
-  document.getElementById('vlabel').textContent=VARS.find(x=>x.id===v).l;
-  document.getElementById('state').textContent=JSON.stringify({variante:v,horaSimulada:fmt(S.clock),cerrada:S.closed,alumnos:S.students.map(s=>({nombre:s.name,entrada:s.in&&fmt(s.in),salida:s.out&&fmt(s.out),manual:s.manual,calificaciones:s.grades}))},null,1);
+  const carnes=location.hash==='#carnes',v=variant();
+  app.innerHTML=carnes?vCarnes():v==='lista'?vLista():v==='escaner'?vEscaner():vPasos();
+  bar.innerHTML=carnes||S.closed||v==='escaner'&&S.sheet?'':`<button class="closebtn" data-act="open" data-sheet="close">Cerrar clase</button>`;
+  ov.innerHTML=carnes?'':sheet();
+  placeCam();
+  document.getElementById('vlabel').textContent=carnes?'Carnés':VARS.find(x=>x.id===v).l;
+  document.getElementById('state').textContent=JSON.stringify({variante:carnes?'carnes':v,camara:cam.on,horaSimulada:fmt(S.clock),cerrada:S.closed,alumnos:S.students.map(s=>({nombre:s.name,entrada:s.in&&fmt(s.in),salida:s.out&&fmt(s.out),manual:s.manual,calificaciones:s.grades}))},null,1);
 }
 function toast(msg){
   tEl.innerHTML=`<div class="toast" role="status"><span>${msg}</span>${undo?'<button data-act="undo">Deshacer</button>':''}</div>`;
@@ -193,7 +263,8 @@ document.addEventListener('click',e=>{
   if(a==='clock')S.clock+=5;
   if(a==='open')S.sheet=b.dataset.sheet;
   if(a==='shut')S.sheet=null;
-  if(a==='scan'){record(b.dataset.id,false);if(variant()==='escaner'&&by(b.dataset.id).in&&!by(b.dataset.id).out){S.sheet='student';S.cur=b.dataset.id}}
+  if(a==='cam'){startCam();return}
+  if(a==='scan')onScan(b.dataset.id);
   if(a==='manual')record(b.dataset.id,true);
   if(a==='grade'){const s=by(b.dataset.id),sk=b.dataset.sk;s.grades[sk]=s.grades[sk]===b.dataset.lv?undefined:b.dataset.lv;if(!s.grades[sk])delete s.grades[sk]}
   if(a==='tab'){S.tab=b.dataset.t;S.idx=0}
