@@ -83,7 +83,7 @@ _Avoid_: Evaluation, assessment, note, nota
 _In the app (es)_: "Calificación"
 
 **Artwork**:
-A piece a Student creates at the Academy. A Teacher can grade it when it is finished.
+A piece a Student creates at the Academy. When it is finished, a Teacher records it with a photo and can grade it on the Student's Focus Skills. The Student's Parents see it.
 _Avoid_: Project, piece, work
 _In the app (es)_: "Obra"
 
