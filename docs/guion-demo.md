@@ -17,7 +17,7 @@
 4. **Reinicia los datos** en ambos equipos: abajo, en "Estado del prototipo" → **Reiniciar datos de ejemplo**.
 5. Ten a mano la sección de **notas** al final de este documento.
 
-> Importante: el aviso en vivo solo funciona **entre ventanas del mismo equipo**. En la app real llega al celular del apoderado. Dilo con naturalidad si preguntan.
+> Importante: el aviso en vivo y las obras solo pasan **entre ventanas del mismo equipo**. Para que la obra aparezca en la ventana del apoderado, súbela desde la laptop (botón **Subir obra terminada** → elegir una foto). En la app real llega al celular del apoderado. Dilo con naturalidad si preguntan.
 
 ---
 
@@ -41,7 +41,8 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 3. Toca un nivel (**A · Logro esperado**) en su habilidad en foco. "Cada alumno avanza a su ritmo, por eso cada uno tiene su propia habilidad en foco."
 4. Escanea otro carné. Muestra lo rápido que es: **dos toques por alumno**.
 5. Cambia a **A · Lista** y **C · Dos pasos**: "¿Cuál les parece más cómoda en plena clase?"
-6. Toca **Cerrar clase**: quién no marcó salida, quién falta calificar.
+6. Toca **Subir obra terminada** en Ana y **toma una foto de un dibujo real** (si puedes, uno de sus alumnos). Ponle título y nivel, y guarda.
+7. Toca **Cerrar clase**: quién no marcó salida, quién falta calificar.
 
 ---
 
@@ -50,8 +51,9 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 1. Muestra la ventana **D · Apoderado**: "Esto ve la mamá de Ana en su celular."
 2. En la ventana del profesor, **toca el carné de Ana** (o márcale la salida).
 3. En la otra ventana aparece: **"Nuevo aviso: Ana salió de la academia"**.
-4. Baja a **Progreso**: "Ana subió de *En inicio* a *Logro esperado* en Sombreado desde octubre."
-5. Pregunta: "¿Qué creen que sentiría un apoderado al recibir esto?"
+4. Muestra **Obras de Ana**: desliza la galería y abre una obra. "Cada obra terminada llega con su foto y su nivel."
+5. Baja a **Progreso**: "Ana subió de *En inicio* a *Logro esperado* en Sombreado desde octubre."
+6. Pregunta: "¿Qué creen que sentiría un apoderado al recibir esto?"
 
 ---
 
