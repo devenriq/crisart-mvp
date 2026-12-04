@@ -45,6 +45,7 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 7. Toca **Comentario** y escribe una frase corta para su apoderado.
 8. Toca **Subir obra** en Ana y **toma una foto de un dibujo real** (si puedes, uno de sus alumnos). Ponle título y nivel, y guarda.
 9. Toca **Cerrar clase**: quién no marcó salida, quién falta calificar.
+10. Toca **Confirmar cierre**: aparecen los **resúmenes por familia**. Escribe **el número de uno de ellos** en "Número de prueba" y toca **Enviar por WhatsApp**: el resumen les llega a su propio WhatsApp. "Un mensaje por familia, sin costo, desde el WhatsApp de la academia."
 
 ---
 
@@ -81,6 +82,7 @@ Anota sus **palabras exactas**. Si dicen "nota" o "avance", úsalo después.
 10. ¿Los alumnos necesitan entrar a la app, o basta con los apoderados?
 11. ¿Cuál es el orden de habilidades de su programa de Dibujo y de Pintura? ¿Quién decide cuándo una habilidad está completada?
 12. El plan mensual: ¿cuántas clases incluye? Si un alumno falta, ¿puede recuperar la clase?
+12b. ¿Desde qué número de WhatsApp le escriben hoy a los apoderados? ¿Los apoderados aceptarían recibir un resumen después de cada clase?
 13. De todo lo que vieron, ¿qué usarían de verdad? ¿Qué no usarían?
 
 ---

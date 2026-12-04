@@ -28,6 +28,11 @@ An adult responsible for one or more Students. A Parent has their own login, sep
 _Avoid_: Guardian, tutor, family
 _In the app (es)_: "Apoderado" / "Apoderada"
 
+**Lesson Summary**:
+One message per Parent after a Lesson is closed. It combines that Lesson's Notices for all of that Parent's Students (attendance, Grades, Completed Skills, Artworks, Feedback), so families get one message instead of one per event. For the pilot, a Teacher sends it by WhatsApp from the Academy's own phone with one tap.
+_Avoid_: Report, digest, notification
+_In the app (es)_: "Resumen de clase"
+
 **Alert**:
 A heads-up for the Teachers about a Student who needs attention: falling behind the Planned Pace, missing Lessons in a row, or missing records today (no arrival, no Grade, no departure). Unlike a Notice, it goes to the Academy, not to Parents.
 _Avoid_: Warning, flag, notification
