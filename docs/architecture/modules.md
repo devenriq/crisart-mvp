@@ -2,7 +2,7 @@
 
 Crisart is a **modular monolith**: one deployable app, split into modules named after the domain (`CONTEXT.md`). Each module is **hexagonal**: domain at the core, ports for what it needs from the outside, adapters for the database, the QR scanner, WhatsApp and email.
 
-Drivers: `drivers.md`. A single app fits D3 (solo, near-zero budget); per-Academy isolation (D1) applies to every module.
+Drivers: `drivers.md`. Decisions: `docs/adr/` (0001 shape, 0002 stack, 0003 Academy isolation). A single app fits D3 (solo, near-zero budget); per-Academy isolation (D1) applies to every module.
 
 ## Modules
 
