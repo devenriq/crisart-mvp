@@ -99,13 +99,39 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.05;letter-spacing:-.02em;margin:
 .switch{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#ff2d87;color:#fff;border-radius:999px;padding:4px;z-index:40;box-shadow:0 4px 14px #0004;font-size:14px;font-weight:600;white-space:nowrap}
 .switch button{background:none;border:0;color:#fff;min-height:40px;min-width:40px;font-size:18px}
 .dev{margin-top:28px;font-size:13px;color:var(--mute)}
+.kids{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.kids button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.today{background:var(--soft);border-radius:18px;padding:18px;margin-bottom:22px}
+.today .big1{font-size:clamp(28px,8vw,36px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:2px 0 6px}
+.today .big1.in{color:var(--ok)}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.tl .ln{height:3px;background:var(--line);border-radius:2px}
+.tl .ln.on{background:var(--ok)}
+.tl b{display:block;font-size:16px;white-space:nowrap}
+h3.sec{font-size:20px;margin:22px 0 8px}
+.prog{border-bottom:1px solid var(--line);padding:12px 0}
+.prog .ph{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.prog .cur{color:var(--cobalt);font-weight:600;font-size:14px;text-align:right}
+.stair{display:flex;align-items:flex-end;gap:4px;height:92px;margin:10px 0 4px}
+.stair div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;line-height:14px;color:var(--mute)}
+.stair small{font-size:11px;white-space:nowrap;margin-top:2px}
+.stair i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--cobalt) 45%,transparent)}
+.stair div:last-child i{background:var(--cobalt)}
+.stair div:last-child{color:var(--cobalt);font-weight:600}
+.trend{font-size:14px;color:var(--mute);margin:4px 0 0}
+.meter{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.feed{list-style:none;padding:0;margin:0}
+.feed li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.feed time{font-size:14px;color:var(--mute);white-space:nowrap;min-width:72px}
+.dev button{min-height:36px;font-size:13px;margin-top:6px}
 .dev pre{background:var(--panel);padding:10px;border-radius:10px;overflow-x:auto;font-size:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="app"></div>
-  <details class="dev"><summary>Estado del prototipo (datos de ejemplo)</summary><pre id="state"></pre></details>
+  <details class="dev"><summary>Estado del prototipo (datos de ejemplo)</summary><pre id="state"></pre><button data-act="reset">Reiniciar datos de ejemplo</button></details>
 </div>
 <div class="bar"><div id="bar"></div></div>
 <div id="ov"></div>
@@ -116,18 +142,25 @@ h1{font-size:clamp(26px,7vw,32px);line-height:1.05;letter-spacing:-.02em;margin:
 <script>
 {
 const LV=[{k:'C',t:'En inicio'},{k:'B',t:'En proceso'},{k:'A',t:'Logro esperado'},{k:'AD',t:'Logro destacado'}];
-const VARS=[{id:'lista',l:'A · Lista'},{id:'escaner',l:'B · Escáner primero'},{id:'pasos',l:'C · Dos pasos'}];
-const mk=(id,name,disc,focus)=>({id,name,disc,focus,in:null,out:null,manual:false,grades:{}});
-const S={clock:16*60+10,start:16*60,end:18*60,closed:false,sheet:null,cur:null,tab:'asis',idx:0,students:[
-  mk('ana','Ana Quispe','Dibujo',['Sombreado']),
+const VARS=[{id:'lista',l:'A · Lista'},{id:'escaner',l:'B · Escáner primero'},{id:'pasos',l:'C · Dos pasos'},{id:'apoderado',l:'D · Apoderado'}];
+const HDATES=['6 oct','13 oct','20 oct','27 oct','3 nov','10 nov','17 nov','24 nov'];
+const KEY='crisart-proto-v2';
+const mk=(id,name,disc,focus,hist={},att=[0,0])=>({id,name,disc,focus,hist,att,in:null,out:null,manual:false,grades:{}});
+const S={clock:16*60+10,start:16*60,end:18*60,closed:false,sheet:null,cur:null,tab:'asis',idx:0,log:[],apo:{name:'Rosa Quispe',kids:['ana','elena'],kid:'ana'},students:[
+  mk('ana','Ana Quispe','Dibujo',['Sombreado'],{'Sombreado':['C','C','B','B','B','A','A','A']},[7,8]),
   mk('bruno','Bruno Salas','Pintura',['Mezcla de color','Pincelada']),
   mk('carla','Carla Mendoza','Dibujo',['Proporción']),
   mk('diego','Diego Huamán','Pintura',['Composición']),
-  mk('elena','Elena Torres','Dibujo',['Línea y forma','Sombreado']),
+  mk('elena','Elena Quispe','Dibujo',['Línea y forma','Sombreado'],{'Línea y forma':['B','B','B','A','A','A','AD','AD'],'Sombreado':['C','C','C','B','B','B','B','A']},[8,8]),
   mk('fabian','Fabián Rojas','Pintura',['Mezcla de color'])]};
 const by=id=>S.students.find(s=>s.id===id);
 by('ana').in=15*60+58;by('ana').grades['Sombreado']='A';
 by('carla').in=16*60+6;
+S.log=[{m:15*60+58,id:'ana',type:'in'},{m:16*60+6,id:'carla',type:'in'},{m:16*60+8,id:'ana',type:'grade',sk:'Sombreado',lv:'A'}];
+const persisted=['clock','closed','log','students'];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(persisted.map(k=>[k,S[k]]))))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)persisted.forEach(k=>{if(k in d)S[k]=d[k]})}catch(e){}}
+load();
 let undo=null,toastTimer=null;
 const cam={on:false,stream:null,msg:'Apunta al carné del alumno',last:{},next:0};
 const video=document.createElement('video');video.setAttribute('playsinline','');video.setAttribute('muted','');video.muted=true;video.className='camv';
@@ -193,6 +226,35 @@ function sheet(){
   }
   return '';
 }
+const first=id=>by(id).name.split(' ')[0];
+const lvName=k=>LV.find(l=>l.k===k).t;
+function notice(e){
+  if(e.type==='in')return `${first(e.id)} entró a la academia${e.m>S.start?' (llegó tarde)':''}`;
+  if(e.type==='out')return `${first(e.id)} salió de la academia`;
+  return `${first(e.id)} recibió ${lvName(e.lv)} en ${e.sk}`;
+}
+function vApoderado(){
+  const k=by(S.apo.kid),names=S.apo.kids.map(first);
+  const state=!k.in?['Aún no llega',`Su clase empieza a las ${fmt(S.start)}`,'']:!k.out?['En la academia',`Entró a las ${fmt(k.in)}${late(k)?' · llegó tarde':''}`,'in']:['Ya salió',`Salió a las ${fmt(k.out)}`,''];
+  const prog=k.focus.map(sk=>{
+    const pts=(k.hist[sk]||[]).map((lv,i)=>({lv,d:HDATES[i]}));
+    if(k.grades[sk])pts.push({lv:k.grades[sk],d:'Hoy'});
+    if(!pts.length)return '';
+    const idx=lv=>LV.findIndex(l=>l.k===lv),a=pts[0],z=pts[pts.length-1];
+    const trend=idx(z.lv)>idx(a.lv)?`Subió de ${lvName(a.lv)} a ${lvName(z.lv)} desde el ${a.d}.`:idx(z.lv)===idx(a.lv)?`Se mantiene en ${lvName(z.lv)} desde el ${a.d}.`:`Bajó de ${lvName(a.lv)} a ${lvName(z.lv)} desde el ${a.d}.`;
+    return `<div class="prog"><div class="ph"><b>${sk}</b><span class="cur">${lvName(z.lv)}</span></div><div class="stair" role="img" aria-label="Niveles de ${sk}: ${pts.map(p=>p.lv).join(', ')}">${pts.map(p=>`<div><span>${p.lv}</span><i style="height:${(idx(p.lv)+1)*14}px"></i><small>${p.d}</small></div>`).join('')}</div><p class="trend">${trend}</p></div>`;
+  }).join('');
+  const feed=S.log.filter(e=>S.apo.kids.includes(e.id)).sort((x,y)=>y.m-x.m);
+  const [done,total]=k.att;
+  return `<div class="top"><span>Crisart · Apoderados</span><span>Hoy, Lun</span></div><h1>Hola, ${S.apo.name.split(' ')[0]}</h1><p class="sub">Apoderada de ${names.join(' y ')}</p>
+  <div class="kids">${S.apo.kids.map(id=>`<button data-act="kid" data-id="${id}" aria-pressed="${id===k.id}">${first(id)}</button>`).join('')}</div>
+  <div class="today"><div class="st">Hoy · Horario Lun/Mié ${fmt(S.start).replace(' p. m.','')}–${fmt(S.end)}</div><div class="big1 ${state[2]}">${state[0]}</div><div>${state[1]}</div>
+  <div class="tl"><span>Entrada<b>${k.in?fmt(k.in):'—'}</b></span><span class="ln ${k.in?'on':''}"></span><span style="text-align:right">Salida<b>${k.out?fmt(k.out):'—'}</b></span></div></div>
+  <h3 class="sec">Avisos de hoy</h3>${feed.length?`<ul class="feed">${feed.map(e=>`<li><time>${fmt(e.m)}</time><span>${notice(e)}</span></li>`).join('')}</ul>`:'<p class="st">Sin avisos todavía.</p>'}
+  <h3 class="sec">Progreso de ${first(k.id)}</h3>${prog||'<p class="st">Aún no tiene calificaciones.</p>'}
+  <h3 class="sec">Asistencia de noviembre</h3><div>${done} de ${total} clases</div><div class="meter"><i style="width:${total?done/total*100:0}%"></i></div>
+  <p class="hint" style="margin-top:18px">Datos de ejemplo. Abre la vista del profesor en otra ventana de este mismo dispositivo y escanea un carné: el aviso aparece aquí al instante.</p>`;
+}
 async function startCam(){
   if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){cam.msg='La cámara necesita HTTPS. Abre la versión de GitHub Pages.';render();return}
   if(!window.jsQR){cam.msg='No cargó el lector de QR. Revisa tu conexión.';render();return}
@@ -223,7 +285,7 @@ function loop(){
   if(cam.last[id]&&now-cam.last[id]<15000){cam.next=now+800;return}
   cam.last[id]=now;cam.next=now+1500;
   if(navigator.vibrate)navigator.vibrate(80);
-  onScan(id);render();
+  onScan(id);save();render();
   setMsg('Leído: '+by(id).name+'. Apunta al siguiente carné');
 }
 function onScan(id){
@@ -238,21 +300,21 @@ function placeCam(){
 }
 function render(){
   const carnes=location.hash==='#carnes',v=variant();
-  app.innerHTML=carnes?vCarnes():v==='lista'?vLista():v==='escaner'?vEscaner():vPasos();
-  bar.innerHTML=carnes||S.closed||v==='escaner'&&S.sheet?'':`<button class="closebtn" data-act="open" data-sheet="close">Cerrar clase</button>`;
+  app.innerHTML=carnes?vCarnes():v==='lista'?vLista():v==='escaner'?vEscaner():v==='apoderado'?vApoderado():vPasos();
+  bar.innerHTML=carnes||v==='apoderado'||S.closed||v==='escaner'&&S.sheet?'':`<button class="closebtn" data-act="open" data-sheet="close">Cerrar clase</button>`;
   ov.innerHTML=carnes?'':sheet();
   placeCam();
   document.getElementById('vlabel').textContent=carnes?'Carnés':VARS.find(x=>x.id===v).l;
-  document.getElementById('state').textContent=JSON.stringify({variante:carnes?'carnes':v,camara:cam.on,horaSimulada:fmt(S.clock),cerrada:S.closed,alumnos:S.students.map(s=>({nombre:s.name,entrada:s.in&&fmt(s.in),salida:s.out&&fmt(s.out),manual:s.manual,calificaciones:s.grades}))},null,1);
+  document.getElementById('state').textContent=JSON.stringify({variante:carnes?'carnes':v,camara:cam.on,horaSimulada:fmt(S.clock),cerrada:S.closed,avisos:S.log.length,alumnos:S.students.map(s=>({nombre:s.name,entrada:s.in&&fmt(s.in),salida:s.out&&fmt(s.out),manual:s.manual,calificaciones:s.grades}))},null,1);
 }
 function toast(msg){
   tEl.innerHTML=`<div class="toast" role="status"><span>${msg}</span>${undo?'<button data-act="undo">Deshacer</button>':''}</div>`;
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{tEl.innerHTML='';undo=null},4000);
 }
 function record(id,manual){
-  const s=by(id);undo={id,prev:JSON.stringify(s)};
-  if(!s.in){s.in=S.clock;s.manual=manual;toast(`Entrada · ${s.name.split(' ')[0]} · ${fmt(S.clock)}`)}
-  else if(!s.out){s.out=S.clock;toast(`Salida · ${s.name.split(' ')[0]} · ${fmt(S.clock)}`)}
+  const s=by(id);undo={id,prev:JSON.stringify(s),logLen:S.log.length};
+  if(!s.in){s.in=S.clock;s.manual=manual;S.log.push({m:S.clock,id,type:'in'});toast(`Entrada · ${s.name.split(' ')[0]} · ${fmt(S.clock)}`)}
+  else if(!s.out){s.out=S.clock;S.log.push({m:S.clock,id,type:'out'});toast(`Salida · ${s.name.split(' ')[0]} · ${fmt(S.clock)}`)}
   else{undo=null;toast(`${s.name.split(' ')[0]} ya tiene entrada y salida`)}
 }
 document.addEventListener('click',e=>{
@@ -266,12 +328,14 @@ document.addEventListener('click',e=>{
   if(a==='cam'){startCam();return}
   if(a==='scan')onScan(b.dataset.id);
   if(a==='manual')record(b.dataset.id,true);
-  if(a==='grade'){const s=by(b.dataset.id),sk=b.dataset.sk;s.grades[sk]=s.grades[sk]===b.dataset.lv?undefined:b.dataset.lv;if(!s.grades[sk])delete s.grades[sk]}
+  if(a==='grade'){const s=by(b.dataset.id),sk=b.dataset.sk;s.grades[sk]=s.grades[sk]===b.dataset.lv?undefined:b.dataset.lv;S.log=S.log.filter(e=>!(e.type==='grade'&&e.id===s.id&&e.sk===sk));if(!s.grades[sk])delete s.grades[sk];else S.log.push({m:S.clock,id:s.id,type:'grade',sk,lv:s.grades[sk]})}
   if(a==='tab'){S.tab=b.dataset.t;S.idx=0}
   if(a==='step')S.idx+=Number(b.dataset.d);
   if(a==='confirm'){S.closed=true;S.sheet=null}
-  if(a==='undo'&&undo){Object.assign(by(undo.id),JSON.parse(undo.prev));undo=null;tEl.innerHTML=''}
-  render();
+  if(a==='undo'&&undo){Object.assign(by(undo.id),JSON.parse(undo.prev));S.log.length=undo.logLen;undo=null;tEl.innerHTML=''}
+  if(a==='kid')S.apo.kid=b.dataset.id;
+  if(a==='reset'){try{localStorage.removeItem(KEY)}catch(err){}location.reload();return}
+  save();render();
 });
 function cycle(d){const i=VARS.findIndex(v=>v.id===variant());S.sheet=null;location.hash=VARS[(i+d+VARS.length)%VARS.length].id}
 document.addEventListener('keydown',e=>{
@@ -281,6 +345,13 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&S.sheet){S.sheet=null;render()}
 });
 window.addEventListener('hashchange',render);
+window.addEventListener('storage',e=>{
+  if(e.key!==KEY)return;
+  const before=S.log.length;load();
+  const fresh=S.log.slice(before).filter(x=>S.apo.kids.includes(x.id));
+  if(variant()==='apoderado'&&location.hash!=='#carnes'&&fresh.length){undo=null;toast('Nuevo aviso: '+notice(fresh[fresh.length-1]))}
+  render();
+});
 render();
 }
 </script>
